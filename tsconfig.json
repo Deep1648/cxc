@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowJs": false,
+    "noImplicitAny": false,
+    "typeRoots": ["./miniprogram/typings"]
+  },
+  "include": ["miniprogram/**/*.ts"]
+}

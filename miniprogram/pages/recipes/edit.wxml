@@ -1,0 +1,51 @@
+<view class="page-shell edit-page safe-bottom">
+  <text class="eyebrow">一笔一画 · 记下家常味</text>
+  <view class="page-title">{{heading}}</view>
+  <text class="subtle edit-intro">食材一行一种，写清数量和单位，采购单会更准确。</text>
+
+  <view class="edit-card paper-card">
+    <view class="form-field">
+      <text class="field-label">菜名 *</text>
+      <input class="input-shell" value="{{name}}" bindinput="onName" maxlength="30" placeholder="例如：外婆的红烧肉" />
+    </view>
+
+    <view class="form-pair">
+      <view class="pair-item">
+        <text class="field-label">分类</text>
+        <picker range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategory">
+          <view class="picker-field">{{category}} <text>⌄</text></view>
+        </picker>
+      </view>
+      <view class="pair-item">
+        <text class="field-label">用时（分钟）</text>
+        <input class="input-shell" type="number" value="{{duration}}" bindinput="onDuration" />
+      </view>
+    </view>
+
+    <view class="form-field">
+      <text class="field-label">难度</text>
+      <view class="difficulty-options">
+        <view
+          wx:for="{{difficulties}}"
+          wx:key="*this"
+          class="difficulty-option {{difficulty === item ? 'active' : ''}}"
+          data-value="{{item}}"
+          bindtap="setDifficulty"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <view class="form-field">
+      <text class="field-label">食材 *</text>
+      <textarea class="text-area ingredient-area" value="{{ingredientsText}}" bindinput="onIngredients" maxlength="500" placeholder="例如：&#10;番茄 2个&#10;鸡蛋 3个&#10;小葱 1把" />
+      <text class="field-help">没有填写数量和单位时，会按 1 份加入采购单</text>
+    </view>
+
+    <view class="form-field">
+      <text class="field-label">家里的小诀窍</text>
+      <textarea class="text-area note-area" value="{{note}}" bindinput="onNote" maxlength="120" placeholder="例如：最后开大火收汁，别急着翻动" />
+    </view>
+  </view>
+
+  <button class="primary-button save-button" bindtap="saveRecipe">{{submitText}}</button>
+</view>

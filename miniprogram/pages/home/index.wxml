@@ -1,0 +1,66 @@
+<view class="page-shell home-page">
+  <view class="home-header">
+    <view>
+      <text class="eyebrow">{{familyName}}</text>
+      <view class="page-title">{{userName}}，开饭啦</view>
+      <text class="today-text">{{todayText}}</text>
+    </view>
+    <view class="avatar-seal">{{userInitial}}</view>
+  </view>
+
+  <view class="today-table paper-card" bindtap="openWeekMenu">
+    <view class="table-center">
+      <text class="center-small">今日</text>
+      <text class="center-title">圆桌</text>
+      <text class="center-action">点此排餐 ›</text>
+    </view>
+
+    <view class="meal-plate breakfast-plate {{breakfast ? breakfast.tone : 'empty'}}">
+      <text class="meal-mark">早</text>
+      <text class="plate-name">{{breakfast ? breakfast.name : '还没安排'}}</text>
+    </view>
+
+    <view class="meal-plate lunch-plate {{lunch[0] ? lunch[0].tone : 'empty'}}">
+      <text class="meal-mark">午</text>
+      <text class="plate-name">{{lunch[0] ? lunch[0].name : '还没安排'}}</text>
+      <text class="plate-extra" wx:if="{{lunch.length > 1}}">+{{lunch.length - 1}} 道</text>
+    </view>
+
+    <view class="meal-plate dinner-plate {{dinner[0] ? dinner[0].tone : 'empty'}}">
+      <text class="meal-mark">晚</text>
+      <text class="plate-name">{{dinner[0] ? dinner[0].name : '还没安排'}}</text>
+      <text class="plate-extra" wx:if="{{dinner.length > 1}}">+{{dinner.length - 1}} 道</text>
+    </view>
+  </view>
+
+  <view class="section-row">
+    <view>
+      <text class="section-title">今晚投一票</text>
+      <text class="subtle section-note">三个人的胃口，交给一张票</text>
+    </view>
+    <text class="text-action" bindtap="openVote">看票数</text>
+  </view>
+
+  <view class="vote-strip paper-card" bindtap="openVote">
+    <view class="candidate-stack">
+      <view wx:for="{{pollCandidates}}" wx:key="id" class="candidate-chip {{item.tone}} {{votedRecipeId === item.id ? 'picked' : ''}}">
+        <text>{{item.name}}</text>
+        <text class="candidate-check" wx:if="{{votedRecipeId === item.id}}">✓</text>
+      </view>
+      <text class="empty-vote-copy" wx:if="{{!pollCandidates.length}}">先记几道菜，再请全家投票</text>
+    </view>
+    <view class="vote-arrow">→</view>
+  </view>
+
+  <view class="shopping-card" bindtap="openShopping">
+    <view class="bag-icon">
+      <view class="bag-handle"></view>
+      <text>{{remainingShopping || '生'}}</text>
+    </view>
+    <view class="shopping-copy">
+      <text class="shopping-title">本周采购单</text>
+      <text class="shopping-note">{{shoppingStale ? '菜单有变化，重新汇总更准确' : (remainingShopping ? remainingShopping + ' 样还没买' : '从周菜单一键汇总食材')}}</text>
+    </view>
+    <text class="shopping-go">去看看</text>
+  </view>
+</view>

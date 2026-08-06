@@ -1,0 +1,104 @@
+.edit-page {
+  padding-top: 36rpx;
+}
+
+.edit-intro {
+  display: block;
+  margin-top: 14rpx;
+}
+
+.edit-card {
+  margin-top: 34rpx;
+  padding: 30rpx;
+}
+
+.form-field {
+  margin-top: 30rpx;
+}
+
+.form-field:first-child {
+  margin-top: 0;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 12rpx;
+  color: var(--muted);
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.form-pair {
+  display: flex;
+  gap: 18rpx;
+  margin-top: 30rpx;
+}
+
+.pair-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.picker-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 90rpx;
+  box-sizing: border-box;
+  padding: 0 24rpx;
+  border: 2rpx solid var(--line);
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.text-area {
+  width: 100%;
+  height: 180rpx;
+  box-sizing: border-box;
+  padding: 24rpx;
+  border: 2rpx solid var(--line);
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.84);
+  line-height: 1.55;
+}
+
+.ingredient-area {
+  height: 240rpx;
+}
+
+.difficulty-options {
+  display: flex;
+  gap: 12rpx;
+}
+
+.difficulty-option {
+  flex: 1;
+  padding: 20rpx 8rpx;
+  border: 2rpx solid var(--line);
+  border-radius: 18rpx;
+  color: var(--muted);
+  font-size: 22rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.difficulty-option.active {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.note-area {
+  height: 150rpx;
+}
+
+.field-help {
+  display: block;
+  margin-top: 9rpx;
+  color: #99a49e;
+  font-size: 20rpx;
+}
+
+.save-button {
+  margin-top: 28rpx;
+}

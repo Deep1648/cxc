@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/onboarding/index",
+    "pages/home/index",
+    "pages/menu/index",
+    "pages/recipes/index",
+    "pages/recipes/detail",
+    "pages/recipes/edit",
+    "pages/vote/index",
+    "pages/shopping/index",
+    "pages/profile/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#eaf2ea",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "家常",
+    "backgroundColor": "#eaf2ea",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#718078",
+    "selectedColor": "#18332f",
+    "backgroundColor": "#fffdf7",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "今天" },
+      { "pagePath": "pages/menu/index", "text": "周菜单" },
+      { "pagePath": "pages/recipes/index", "text": "菜谱" },
+      { "pagePath": "pages/shopping/index", "text": "采购" },
+      { "pagePath": "pages/profile/index", "text": "家庭" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}
